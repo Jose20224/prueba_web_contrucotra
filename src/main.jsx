@@ -11,22 +11,40 @@ const navigation = [
 
 function Brand() {
   return <a className="brand" href="index.html" aria-label="H y C Constructora, inicio">
-    <img src="assets/monograma.png" alt="" /><span>CONSTRUCTORA</span>
+    <img src="assets/monograma.png" alt="" />
+    <span className="brand-wordmark">
+      <strong>Constructora</strong>
+      <em>Edificando el Futuro</em>
+    </span>
   </a>
+}
+
+function NavigationLinks({ page }) {
+  return navigation.map(([path, label]) =>
+    <a key={path} href={path + '.html'} aria-current={page === path ? 'page' : undefined}>{label}</a>)
 }
 
 function Header({ page }) {
   return <header><div className="wrap head"><Brand />
-    <nav id="nav" aria-label="Principal">
-      {navigation.map(([path, label]) =>
-        <a key={path} href={path + '.html'} aria-current={page === path ? 'page' : undefined}>{label}</a>)}
-    </nav>
+    <nav id="nav" aria-label="Principal"><NavigationLinks page={page} /></nav>
     <div className="head-actions">
       <button type="button" className="icon-btn" id="theme" aria-label="Modo oscuro" aria-pressed="false" title="Modo oscuro">◐</button>
       <a className="btn compact" href="contacto.html#solicitud">Cotizar obra</a>
-      <button type="button" className="icon-btn" id="menu" aria-label="Menú de navegación" aria-controls="nav" aria-expanded="false">☰</button>
+      <button type="button" className="icon-btn" id="menu" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
     </div>
-  </div></header>
+  </div>
+    <dialog id="mobile-menu" aria-label="Menú de navegación">
+      <div className="mobile-menu-top"><Brand />
+        <button type="button" className="icon-btn" id="menu-close" aria-label="Cerrar menú" autoFocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <nav aria-label="Principal"><NavigationLinks page={page} /></nav>
+      <a className="btn mobile-menu-quote" href="contacto.html#solicitud">Cotizar obra</a>
+    </dialog>
+  </header>
 }
 
 function Footer() {
@@ -43,7 +61,6 @@ function Footer() {
       <div className="footer-grid">
         <div className="footer-about">
           <Brand />
-          <p className="footer-tagline">Edificando el futuro</p>
           <p>Diseño, construcción y supervisión de obras para viviendas, comercios y espacios que sirven a la comunidad.</p>
         </div>
         <div className="footer-column">
@@ -88,7 +105,7 @@ function App() {
   return <>
     <a className="skip" href="#principal">Saltar al contenido</a>
     <Header page={page} />
-    <main id="principal" dangerouslySetInnerHTML={{ __html: pages[page] }} />
+    <main id="principal" className={page === 'index' ? 'home-page' : `page-${page}`} dangerouslySetInnerHTML={{ __html: pages[page] }} />
     <Footer />
   </>
 }

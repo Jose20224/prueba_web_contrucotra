@@ -1,4 +1,4 @@
-.hero-copy, .about-hero-grid > div, .portfolio-hero > div {animation: enter .65s ease-out both}
+.hero-copy, .about-hero-content, .portfolio-hero > div {animation: enter .65s ease-out both}
 .card, .btn, .filters button {transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease}
 .card:hover {transform: translateY(-4px)}
 .btn:hover {transform: translateY(-2px)}
